@@ -5,5 +5,7 @@
 using namespace std;
 
 void solve01(const string& path);
+void mostCommon(map<int, int> &m);
+void leastCommon(map<int, int> &m);
 
 #endif

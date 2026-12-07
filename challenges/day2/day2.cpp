@@ -1,23 +1,5 @@
 #include "day2.h"
 
-map<char, int> m = {
-    {'r', 0},
-    {'o', 1},
-    {'y', 2},
-    {'g', 3},
-    {'b', 4},
-    {'v', 5}
-};
-
-map<int, char> rm = {
-    {0, 'r'},
-    {1, 'o'},
-    {2, 'y'},
-    {3, 'g'},
-    {4, 'b'},
-    {5, 'v'}
-};
-
 void solve02(const string& path) {
 
     ifstream file(path);
@@ -25,6 +7,24 @@ void solve02(const string& path) {
         cout << "Error opening the file!" << endl;
         return;
     }
+
+    map<char, int> m = {
+        {'r', 0},
+        {'o', 1},
+        {'y', 2},
+        {'g', 3},
+        {'b', 4},
+        {'v', 5}
+    };
+
+    map<int, char> rm = {
+        {0, 'r'},
+        {1, 'o'},
+        {2, 'y'},
+        {3, 'g'},
+        {4, 'b'},
+        {5, 'v'}
+    };
     
     string input;
     int count = 0;
@@ -32,18 +32,18 @@ void solve02(const string& path) {
     if(path.find("sample") != string::npos) {
         while(getline(file, input)) {
             if(count < 4) {
-                firstSolution(input);
+                firstSolution(m, rm, input);
             } else {
-                secondSolution(input);
+                secondSolution(m, rm, input);
             }
             count++;
         }
     } else {
         while(getline(file, input)) {
             if(count == 0) {
-                firstSolution(input);
+                firstSolution(m, rm, input);
             } else {
-                secondSolution(input);
+                secondSolution(m, rm, input);
             }
             count++;
         }
@@ -52,7 +52,7 @@ void solve02(const string& path) {
 
 }
 
-void firstSolution(string input) {
+void firstSolution(map<char, int> &m, map<int, char> &rm, string &input) {
     int last = 0;
     int ans = 0;
     for(int i = 0; i < input.size(); i++) {
@@ -70,7 +70,7 @@ void firstSolution(string input) {
     cout << ans << endl;
 }
 
-void secondSolution(string input) {
+void secondSolution(map<char, int> &m, map<int, char> &rm, string &input) {
     
     vector<int> qtde(6);
     for(int i = 0; i < input.size(); i++) {
@@ -85,5 +85,5 @@ void secondSolution(string input) {
         }
         reorganizedInput.append(qtde[i], rm[i]);
     }
-    firstSolution(reorganizedInput);
+    firstSolution(m, rm, reorganizedInput);
 }
