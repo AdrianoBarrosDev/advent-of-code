@@ -19,8 +19,8 @@ void solve(int day, bool sample) {
         string expected = FileReader::read(BASE_PATH + "sample_answer.txt");
         ans = OutputValidator::validate(output, expected);
         OutputValidator::printResult(ans);
-    } else {
-        cout << output << endl;
+        
     }
+    cout << output << endl;
 
 }

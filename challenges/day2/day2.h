@@ -5,5 +5,7 @@
 using namespace std;
 
 void solve02(const string& path);
+void firstSolution(string input);
+void secondSolution(string input);
 
 #endif
